@@ -170,6 +170,44 @@ const srv = http.createServer((req, res) => {
   check("5 semaines apres une decharge : decharge automatique", auto.cinq === true, auto.cinq);
   check("rythme de 5 semaines", auto.every === 5, auto.every);
 
+  console.log("\n[8] Repas : revenir a la veille");
+  await page.evaluate(() => { localStorage.removeItem("bloc2-loads"); });
+  await page.reload();
+  await page.fill("#ml-s", "dinner d aujourd hui"); await page.dispatchEvent("#ml-s", "input");
+  await page.waitForTimeout(700);
+  check("sur aujourd hui, bouton suivant desactive", await page.isDisabled("#ml-next"));
+  await page.click("#ml-prev");
+  const v = await page.evaluate(() => ({
+    titre: document.getElementById("ml-titre").textContent,
+    champ: document.getElementById("ml-s").value,
+    date: document.getElementById("ml-date").value,
+    jour: mlDay, hier: dayShift(todayStr(), -1),
+    cadre: document.getElementById("mealbox").classList.contains("passe"),
+    suivantOk: !document.getElementById("ml-next").disabled,
+  }));
+  check("titre passe a hier", /hier/i.test(v.titre), v.titre);
+  check("champs vides sur la veille", v.champ === "", v.champ);
+  check("date et jour cales sur la veille", v.date === v.hier && v.jour === v.hier, v);
+  check("encadre marque comme jour passe", v.cadre);
+  check("bouton suivant reactive", v.suivantOk);
+
+  await page.fill("#ml-s", "dinner d hier oublie"); await page.dispatchEvent("#ml-s", "input");
+  await page.waitForTimeout(700);
+  const deux = await page.evaluate(() => ({ auj: DB.meals[todayStr()], hier: DB.meals[dayShift(todayStr(), -1)] }));
+  check("les deux jours sont distincts en base",
+    deux.auj.s === "dinner d aujourd hui" && deux.hier.s === "dinner d hier oublie", deux);
+  check("la veille est marquee a envoyer", deux.hier.q === 1, deux.hier.q);
+
+  await page.click("#ml-next");
+  const retour = await page.evaluate(() => ({ jour: mlDay, auj: todayStr(), champ: document.getElementById("ml-s").value }));
+  check("retour sur aujourd hui avec le bon contenu",
+    retour.jour === retour.auj && retour.champ === "dinner d aujourd hui", retour);
+
+  await page.evaluate(() => mlGo("2026-11-23"));
+  check("saisie d une date quelconque", await page.evaluate(() => mlDay) === "2026-11-23");
+  await page.evaluate(() => mlGo("2099-01-01"));
+  check("impossible d aller dans le futur", await page.evaluate(() => mlDay === todayStr()));
+
   console.log("\nErreurs JS console :", errors.length ? errors : "aucune");
   if (errors.length) fails++;
   await browser.close(); srv.close();
