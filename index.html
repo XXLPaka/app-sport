@@ -134,6 +134,11 @@ h1{font-family:'Anton',sans-serif; font-weight:400; font-size:28px; text-transfo
 .ckhist{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; font-variant-numeric:tabular-nums;}
 .ckhist b{color:var(--ink);}
 #mealbox textarea{overflow:hidden; min-height:58px;}
+.mlnav{display:flex; gap:8px; align-items:center; margin:2px 0 10px;}
+.mlnav button{flex:none; width:auto; margin:0; padding:10px 12px; font-size:13px;}
+.mlnav input{flex:1; min-width:0; margin:0; text-align:center; font-weight:800;}
+.mlnav button:disabled{opacity:0.3;}
+#mealbox.passe{border-left:3px solid var(--pre); padding-left:11px;}
 .mllab{display:block; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); font-weight:800; margin-top:10px;}
 .dlbar{background:var(--pre-bg); color:var(--pre-fg); border-radius:10px; padding:11px 14px; font-size:13px; margin-bottom:14px; line-height:1.45;}
 .dlbar b{display:block; font-family:'Anton',sans-serif; font-weight:400; font-size:15px; text-transform:uppercase; letter-spacing:1px; margin-bottom:3px;}
@@ -153,8 +158,13 @@ h1{font-family:'Anton',sans-serif; font-weight:400; font-size:28px; text-transfo
   <div id="home-list"></div>
   <p class="hint">Charge, reps, douleur et commentaire se notent dans chaque exo pendant la séance, et réapparaissent la fois suivante.</p>
   <div class="savebox" id="mealbox">
-    <h3>Repas du jour</h3>
+    <h3 id="ml-titre">Repas du jour</h3>
     <div id="ml-state" class="stchip">À remplir</div>
+    <div class="mlnav">
+      <button id="ml-prev" type="button">◀ Veille</button>
+      <input type="date" id="ml-date">
+      <button id="ml-next" type="button">Suivant ▶</button>
+    </div>
     <p class="sub">Appuie sur le micro de ton clavier et dicte. Donne les quantités au moment où tu cuisines, en cru, et n'oublie jamais l'huile ou le beurre : c'est ce qui change tout dans le calcul.</p>
     <label class="mllab" for="ml-m">Midi</label>
     <textarea id="ml-m" placeholder="ex. 150 g de pâtes crues, 200 g de boeuf haché 15 %, une cuillère à soupe d'huile, pour 2 parts, j'en ai mangé une et demie"></textarea>
@@ -760,14 +770,14 @@ var SESSIONS = [
    {label:"Bloc A — complexe : squat lourd puis saut · repos plein 2:00 après la paire", trans:0, rest:120, exos:[
     {n:"Squat barre", d:"4x5 lourd · descente contrôlée", sets:4, prog:"load", lo:5, hi:5, inc:2.5, load:"monte de 2,5 kg quand les 4x5 passent", m:mus(["quads","glutes"],["abs","adductors"]), cue:"Le lourd en premier : c'est lui qui prépare le saut. Dos neutre, genoux dans l'axe, remontée franche"},
     {n:"Box jump", d:"4x3 · explosif, juste après le squat", sets:4, prog:"qual", tip:"Monte la hauteur de la box quand les 4x3 sont souples et sans à-coup. Jamais de série longue.", m:mus(["quads","glutes"],["calves"]), cue:"30 à 60 s après ta série de squat, pas plus. Cherche la hauteur, atterris souple, genoux dans l'axe. Tu redescends en marchant"}]},
-   {label:"Bloc B — fessiers + plaque pubienne · repos 1:15", trans:0, rest:75, exos:[
+   {label:"Bloc B — fessiers, mollets, anti-rotation · repos 1:15", trans:0, rest:75, exos:[
     {n:"Hip thrust lourd", d:"4x6-8 lourd", sets:4, prog:"range", lo:6, hi:8, inc:2.5, m:mus(["glutes"],["hamstrings"]), cue:"Menton rentré, fin de mouvement par rétroversion, pas par cambrure"},
     {n:"Copenhagen raises", d:"3x8 par côté, lent", sets:3, prog:"bw", lo:8, hi:8, m:mus(["adductors"],["obliques"]), cue:"Descente 3s contrôlée"},
-    {n:"Mollets", d:"3x12-15 debout, lent", sets:3, prog:"range", lo:12, hi:15, inc:5, m:mus(["calves"],[]), cue:"2 s en haut, descente complète en bas. Si tu as deux minutes de plus, finis par 2x15 genou fléchi : c'est le soléaire, celui qui crampe en fin de match"}]},
+    {n:"Mollets", d:"3x12-15, assis ou debout", sets:3, prog:"range", lo:12, hi:15, inc:5, m:mus(["calves"],[]), cue:"La machine assise est un très bon choix : genou fléchi, c'est le soléaire, celui qui crampe en fin de match. Mais charge pour que 15 reps soient durs, pas 50 reps faciles"},
+    {n:"Pallof press", d:"3x10 par côté · tenue 2s", sets:3, prog:"load", lo:10, hi:10, inc:2.5, m:mus(["obliques"],["abs"]), cue:"Résiste à la rotation, bassin fixe. C'est l'anti-rotation de ton coup droit et de ton service"}]},
    {label:"Bloc C — tronc · repos 0:45", trans:0, rest:45, exos:[
     {n:"Ab wheel à genoux", d:"3x8-10, amplitude progressive", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs"],["obliques","lats"]), cue:"Bassin rétroversé, jamais d'arche lombaire"},
-    {n:"Extension lombaire au banc", d:"2x15 lentes, amplitude neutre", sets:2, prog:"kine", m:mus(["lower_back"],["glutes","hamstrings"]), cue:"C'est ce qui tient ton dos en fin de match. Jamais d'hyperextension"},
-    {n:"Pallof press", d:"3x10 par côté · tenue 2s", sets:3, prog:"load", lo:10, hi:10, inc:2.5, m:mus(["obliques"],["abs"]), cue:"Résiste à la rotation, bassin fixe — la base de ton revers"}]}
+    {n:"Extension lombaire au banc", d:"2x15 lentes, amplitude neutre", sets:2, prog:"kine", m:mus(["lower_back"],["glutes","hamstrings"]), cue:"C'est ce qui tient ton dos en fin de match. Jamais d'hyperextension"}]}
   ]},
  {id:"mercredi", name:"Mercredi — Dos + épaules", tag:"gym", dur:"≈40 min", desc:"Tractions lestées, rowing lourd, coiffe",
   blocks:[
@@ -1183,12 +1193,19 @@ function renderCheck(){
    Un enregistrement par jour, trois champs. La dictée vient du micro du clavier :
    rien à coder côté vocal, et ça marche dans n'importe quel champ de texte. */
 var ML = [["m", "ml-m"], ["s", "ml-s"], ["r", "ml-r"]];
+// Le jour affiché. On revient en arrière pour compléter la veille oubliée dans le rush.
+var mlDay = todayStr();
+function dayShift(d, n){
+  var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n);
+  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+}
+function mlGo(d){ var a = todayStr(); mlDay = d > a ? a : d; renderMeals(); }
 function mlFilled(m){ return !!(m && (m.m || m.s || m.r)); }
 function mlCount(m){ return m ? ML.filter(function(f){ return m[f[0]]; }).length : 0; }
 // La dictée produit des textes longs : le champ grandit tout seul pour qu'il se relise.
 function grow(el){ if (el){ el.style.height = "auto"; el.style.height = Math.min(300, el.scrollHeight + 2) + "px"; } }
 function commitMeals(){
-  var d = todayStr(), m = DB.meals[d] || (DB.meals[d] = {});
+  var d = mlDay, m = DB.meals[d] || (DB.meals[d] = {});
   ML.forEach(function(f){
     var el = document.getElementById(f[1]), t = el.value.trim();
     grow(el);
@@ -1200,7 +1217,7 @@ function commitMeals(){
 function renderMealState(){
   var st = document.getElementById("ml-state");
   if (!st) return;
-  var d = todayStr(), n = mlCount(DB.meals[d]);
+  var d = mlDay, n = mlCount(DB.meals[d]);
   st.textContent = n ? n + " / 3 noté" + (n > 1 ? "s" : "") : "À remplir";
   st.className = "stchip" + (n === 3 ? " ok" : n ? " sync" : "");
   var prev = Object.keys(DB.meals).filter(function(x){ return x !== d && mlFilled(DB.meals[x]); }).sort().slice(-4).reverse();
@@ -1209,11 +1226,21 @@ function renderMealState(){
     : "";
 }
 function renderMeals(){
-  var m = DB.meals[todayStr()] || {};
+  var m = DB.meals[mlDay] || {}, auj = todayStr();
   ML.forEach(function(f){
     var el = document.getElementById(f[1]);
     if (el){ el.value = m[f[0]] || ""; grow(el); }
   });
+  var inp = document.getElementById("ml-date");
+  if (inp){ inp.value = mlDay; inp.max = auj; }
+  var t = document.getElementById("ml-titre");
+  if (t) t.textContent = mlDay === auj ? "Repas du jour"
+    : mlDay === dayShift(auj, -1) ? "Repas d'hier"
+    : "Repas du " + new Date(mlDay + "T12:00:00").toLocaleDateString("fr-FR", {weekday: "long", day: "2-digit", month: "2-digit"});
+  var box = document.getElementById("mealbox");
+  if (box) box.classList.toggle("passe", mlDay !== auj);
+  var nxt = document.getElementById("ml-next");
+  if (nxt) nxt.disabled = mlDay >= auj;
   renderMealState();
 }
 
@@ -1842,6 +1869,9 @@ if ("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"
 CK.forEach(function(f){ document.getElementById(f[1]).addEventListener("input", commitCheck); });
 ML.forEach(function(f){ document.getElementById(f[1]).addEventListener("input", commitMeals); });
 document.getElementById("dl-btn").onclick = toggleDeload;
+document.getElementById("ml-prev").onclick = function(){ mlGo(dayShift(mlDay, -1)); };
+document.getElementById("ml-next").onclick = function(){ mlGo(dayShift(mlDay, 1)); };
+document.getElementById("ml-date").addEventListener("change", function(){ if (this.value) mlGo(this.value); });
 document.getElementById("cl-login").onclick = function(){ cloudAuth("login"); };
 document.getElementById("cl-signup").onclick = function(){ cloudAuth("signup"); };
 document.getElementById("cl-sync").onclick = function(){ syncNow(); };
