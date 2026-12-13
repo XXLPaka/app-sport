@@ -793,14 +793,15 @@ var SESSIONS = [
    {label:"Bloc C — suspension · repos 0:45", trans:0, rest:45, exos:[
     {n:"Hanging knee raises", d:"3x8-10, montée contrôlée", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs","hip_flexors"],["forearms"]), cue:"Zéro balancier — rétroverse le bassin en montant"}]}
   ]},
- {id:"vendredi", name:"Vendredi — Rotation explosive + hinge", tag:"gym", dur:"≈40 min", desc:"Med ball, chop, RDL lourd, DC",
+ {id:"vendredi", name:"Vendredi — Rotation explosive + hinge", tag:"gym", dur:"≈43 min", desc:"Med ball, chop, RDL lourd, DC",
   blocks:[
    {label:"Échauffement — 3 min", trans:0, rest:0, exos:[
     {n:"Échauffement", d:"Cat-camel x8 + open book x6 par côté + 10 rotations hanches + 5 lancers légers", sets:1, m:mus([],["lower_back","obliques"]), cue:"Thoracique et hanches ouvertes AVANT de lancer"}]},
    {label:"Bloc A — rotation, frais · repos 1:00", trans:0, rest:60, exos:[
     {n:"Med ball rotation", d:"5x5 par côté · lancé contre un mur", sets:5, prog:"qual", tip:"Cherche la VITESSE, pas le poids. Même ballon, plus fort. Si tu ralentis, tu arrêtes la série.", m:mus(["obliques"],["abs","glutes"]), cue:"La rotation part de la hanche arrière, le tronc suit, les lombaires ne font rien"},
     {n:"Chop câble", d:"3x8 par côté · rapide et contrôlé", sets:3, prog:"load", lo:8, hi:8, inc:2.5, m:mus(["obliques"],["abs","lats"]), cue:"Enchaîné après les lancers : accélère le câble, freine la fin"},
-    {n:"Pronation lourde (kiné)", d:"3x8-10", sets:3, prog:"kine", m:mus(["forearms"],[]), cue:"Zéro douleur"}]},
+    {n:"Pronation lourde (kiné)", d:"3x8-10", sets:3, prog:"kine", m:mus(["forearms"],[]), cue:"Zéro douleur"},
+    {n:"Extension poignet (kiné)", d:"3x12-15 · descente lente 3 s", sets:3, prog:"kine", tip:"C'est le dessus de l'avant-bras et le dos de la main — exactement là où ça tire après le tennis. Charge légère, la descente fait tout le travail.", m:mus(["forearms"],[]), cue:"Avant-bras posé sur la cuisse, paume vers le SOL. Tu remontes avec l'autre main si besoin, tu redescends lentement tout seul"}]},
    {label:"Bloc B — hinge lourd · repos 1:30", trans:0, rest:90, exos:[
     {n:"RDL barre", d:"4x6-8 lourd", sets:4, prog:"range", lo:6, hi:8, inc:2.5, load:"sangles autorisées : c'est les ischios qu'on travaille, pas le grip", m:mus(["hamstrings"],["glutes","lower_back"]), cue:"Hanches en arrière, dos rigide. Tu t'arrêtes AVANT que le bas du dos s'arrondisse, même si tu peux descendre plus bas"},
     {n:"Glute bridge une jambe", d:"2x10 par côté", sets:2, prog:"bw", lo:10, hi:10, m:mus(["glutes"],["hamstrings"]), cue:"Bassin horizontal, pas de rotation"}]},
@@ -837,6 +838,7 @@ var FIGMAP = {
   "Bird dog":"birddog", "Stretch psoas":"psoas_stretch", "Glute bridge":"glutebridge",
   "Spanish squat isométrique":"spanish", "Hollow body hold":"hollow", "Sleeper stretch":"sleeper",
   "Échauffement":"warmup", "Squat gobelet tempo":"squat", "Pronation lourde (kiné)":"pronation",
+  "Extension poignet (kiné)":"pronation",
   "Hip thrust lourd":"hipthrust", "Psoas march élastique":"psoasmarch", "Copenhagen raises":"copenhagen",
   "Ab wheel à genoux":"abwheel", "Mollet assis":"calf", "Suitcase carry":"carry",
   "Extension lombaire au banc":"backext", "Tractions lestées":"pullup", "Rotation sleeper (kiné)":"sleeper",
@@ -853,6 +855,7 @@ var QMAP = {
   "Glute bridge":"glute bridge", "Spanish squat isométrique":"spanish squat", "Hollow body hold":"hollow body hold",
   "Sleeper stretch":"sleeper stretch shoulder", "Échauffement":"gym dynamic warm up",
   "Squat gobelet tempo":"goblet squat", "Pronation lourde (kiné)":"forearm pronation hammer exercise",
+  "Extension poignet (kiné)":"eccentric wrist extension dumbbell tennis elbow",
   "Hip thrust lourd":"barbell hip thrust", "Psoas march élastique":"banded psoas march", "Mollets":"standing calf raise technique",
   "Portage valise":"suitcase carry technique core",
   "Copenhagen raises":"copenhagen plank", "Ab wheel à genoux":"ab wheel rollout",
