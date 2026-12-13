@@ -1280,7 +1280,7 @@ function renderDeload(){
   if (!bar) return;
   var on = isDeload();
   bar.classList.toggle("hidden", !on);
-  if (on) bar.innerHTML = "<b>Semaine de décharge</b>Moitié des séries, charges à 70 %. Les exos kiné et la mobilité ne changent pas. Tu ne montes rien cette semaine : c'est là que le corps encaisse le travail des quatre précédentes.";
+  if (on) bar.innerHTML = "<b>Semaine de décharge</b>Moitié des séries, charges à 70 %. Les exos kiné et la mobilité ne changent pas. Tu ne montes rien cette semaine : c'est là que le corps encaisse le travail des quatre précédentes.<br><br>Semaine de tournoi : tu arrives frais, donc tu gardes la décharge et tu sautes carrément le squat et le RDL dans les 3 jours avant ton premier match. Le reste tu peux le faire.";
   if (btn){
     btn.textContent = on ? "Annuler la décharge de cette semaine" : "Je décharge cette semaine";
     btn.className = on ? "on" : "";
