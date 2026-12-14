@@ -763,7 +763,15 @@ var SESSIONS = [
    {n:"Stretch psoas", d:"45s par côté, fente au sol", sets:1, work:45, perSide:true, m:mus(["hip_flexors"],[]), cue:"Rétroversion active : boucle de ceinture vers le menton"},
    {n:"Sleeper stretch", d:"2x30s, bras de frappe", sets:2, work:30, m:mus(["delts_rear"],[]), cue:"Tension oui, douleur jamais. C'est ce qui garde ton épaule libre au service"}
   ]}]},
- {id:"lundi", name:"Lundi — Force bas du corps + tronc", tag:"gym", dur:"≈32 min", desc:"Squat lourd puis saut, split squat, tronc",
+ {id:"avanttennis", name:"Avant le tennis — 7 min", tag:"pre", dur:"7 min", desc:"Adducteur, mollets, épaule, avant de jouer",
+  blocks:[{label:"Enchaînement, dans cet ordre", trans:0, rest:10, exos:[
+   {n:"Balancements de jambe", d:"10 avant-arrière puis 10 latéraux, par côté", sets:1, m:mus(["adductors","hip_flexors"],["hamstrings"]), cue:"Appuie-toi à la clôture. Amplitude qui monte rep après rep, jamais d'à-coup au bout"},
+   {n:"Fente longue avec rotation", d:"5 par côté, grande foulée", sets:1, m:mus(["hip_flexors","adductors"],["obliques"]), cue:"Pas longue, genou arrière bas : c'est la position du départ de sprint. Tu ouvres le buste du côté de la jambe avant"},
+   {n:"Rotations externes élastique", d:"15 par bras, coude au corps", sets:1, m:mus(["delts_rear"],[]), cue:"Avant de servir, pas après. Léger et rapide, juste pour réveiller la coiffe"},
+   {n:"Pogo mollets", d:"2x20 petits rebonds", sets:2, m:mus(["calves"],[]), cue:"Chevilles raides, rebonds courts et secs, genoux quasi tendus. C'est le soléaire que tu prépares, celui qui te crampe"},
+   {n:"Accélérations progressives", d:"4 x 20 m : 60 %, 70 %, 80 %, 90 %", sets:4, prog:"qual", tip:"C'est le point le plus important de la liste. Ton adducteur lâche sur les départs, donc il doit voir de la vitesse AVANT le premier point, pas pendant.", m:mus(["adductors","glutes"],["hamstrings","quads"]), cue:"Tu ne fais jamais 100 % ici. La dernière à 90 % doit être souple. Si une seule te semble raide, tu en rajoutes une au lieu de monter"}
+  ]}]},
+ {id:"lundi", name:"Lundi — Force bas du corps + tronc", tag:"gym", dur:"≈33 min", desc:"Squat lourd puis saut, split squat, roue",
   blocks:[
    {label:"Échauffement — 3 min", trans:0, rest:0, exos:[
     {n:"Échauffement", d:"Vélo 2 min + squeeze 3 angles (note le score /10) + glute bridge x10 + 10 rotations thoraciques", sets:1, m:mus([],["quads","glutes","adductors"]), cue:"Court mais réel : température, fessiers, thoracique"}]},
@@ -775,6 +783,7 @@ var SESSIONS = [
     {n:"Copenhagen raises", d:"3x8 par côté, lent", sets:3, prog:"bw", lo:8, hi:8, m:mus(["adductors"],["obliques"]), cue:"Descente 3s contrôlée"}]},
    {label:"Bloc C — anti-rotation et dos · repos 0:45", trans:0, rest:45, exos:[
     {n:"Portage valise", d:"2x40 s par côté, lourd", sets:2, work:40, perSide:true, prog:"qual", tip:"Monte la charge quand tu tiens les 40 s par côté sans que le buste penche et sans te dandiner. Si tu pourrais discuter en marchant, c'est trop léger.", m:mus(["obliques"],["abs","forearms","traps"]), cue:"Un seul haltère, le plus lourd que tu tiennes. Épaules au même niveau, tu marches droit et tu refuses de pencher. L'anti-rotation, c'est résister, pas produire"},
+    {n:"Ab wheel à genoux", d:"3x8-10, amplitude progressive", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs"],["obliques","lats"]), tip:"Pas de roue à la salle ? Trois solutions, de la meilleure à la pire. 1) Prends la tienne : 12 euros, ça tient dans le sac, c'est réglé pour de bon. 2) La barre de la Smith machine à vide, au cran le plus bas : elle roule toute seule sur ses rails, rien à préparer. 3) En planche, les pieds sur une serviette, tu recules tout le corps bras fixes : même sensation, zéro matériel.", cue:"Bassin rétroversé, jamais d'arche lombaire. Tu n'avances que jusqu'où tu tiens le bas du dos plat"},
     {n:"Extension lombaire au banc", d:"2x15 lentes, amplitude neutre", sets:2, prog:"kine", m:mus(["lower_back"],["glutes","hamstrings"]), cue:"C'est ce qui tient ton dos en fin de match. Jamais d'hyperextension"}]}
   ]},
  {id:"mercredi", name:"Mercredi — Dos + épaules", tag:"gym", dur:"≈38 min", desc:"Tractions lestées, rowing lourd, coiffe, mollets",
@@ -850,6 +859,11 @@ var FIGMAP = {
   "Curl excentrique":"curl", "Triceps poulie":"triceps"
 };
 var QMAP = {
+  "Balancements de jambe":"leg swings dynamic warm up",
+  "Fente longue avec rotation":"world greatest stretch lunge rotation",
+  "Rotations externes élastique":"band external rotation shoulder warm up",
+  "Pogo mollets":"pogo hops calf plyometric",
+  "Accélérations progressives":"progressive build up sprints warm up",
   "Cat-camel":"cat cow exercise", "Open book":"open book thoracic rotation", "Curl-up McGill":"McGill curl up",
   "Side plank":"side plank", "Bird dog":"bird dog exercise", "Stretch psoas":"kneeling hip flexor stretch",
   "Glute bridge":"glute bridge", "Spanish squat isométrique":"spanish squat", "Hollow body hold":"hollow body hold",
