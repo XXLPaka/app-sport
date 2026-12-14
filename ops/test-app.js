@@ -50,13 +50,13 @@ const srv = http.createServer((req, res) => {
   check("force 4x5 bouclees -> +2,5 kg", r.k === "up" && /42,5 kg/.test(r.t), r.t);
   r = await advise("Squat barre", [{ w: 40, rs: [5, 5, 5, 4] }]);
   check("une serie ratee -> meme charge", r.k === "hold" && /40 kg/.test(r.t), r.t);
-  r = await advise("Hip thrust lourd", [{ w: 60, rs: [8, 8, 8, 8] }]);
+  r = await advise("Rowing appuyé", [{ w: 60, rs: [8, 8, 8, 8] }]);
   check("haut de fourchette 6-8 -> +2,5 kg", r.k === "up" && /62,5 kg/.test(r.t), r.t);
-  r = await advise("Hip thrust lourd", [{ w: 60, rs: [6, 6, 6, 6] }]);
+  r = await advise("Rowing appuyé", [{ w: 60, rs: [6, 6, 6, 6] }]);
   check("bas de fourchette -> on monte les reps", r.k === "hold" && /6-8/.test(r.s), r.s);
-  r = await advise("Hip thrust lourd", [{ w: 60, rs: [8, 8, 8, 8], p: 5 }]);
+  r = await advise("Rowing appuyé", [{ w: 60, rs: [8, 8, 8, 8], p: 5 }]);
   check("douleur orange -> -20 % malgre la cible bouclee", r.k === "down" && /48 kg/.test(r.t), r.t);
-  r = await advise("Hip thrust lourd", [{ w: 60, rs: [7, 7], p: 7 }]);
+  r = await advise("Rowing appuyé", [{ w: 60, rs: [7, 7], p: 7 }]);
   check("douleur rouge -> stop et consultation", r.k === "down" && /consultation/.test(r.s), r.t);
   r = await advise("Box jump", [{ rs: [3, 3, 3, 3] }]);
   check("explosivite -> progression en hauteur", r.k === "hold" && /hauteur de la box/.test(r.s), r.t);
@@ -116,13 +116,13 @@ const srv = http.createServer((req, res) => {
     !!(back && back[0].w === 45 && JSON.stringify(back[0].rs) === "[5]" && back[0].p === 1 && back[0].c === "Test local"), back && back[0]);
 
   console.log("\n[5] Affichage de la reco dans la seance");
-  await page.evaluate(() => { DB.loads["Hip thrust lourd"] = [{ d: "2026-10-22", w: 60, rs: [8, 8, 8, 8] }]; });
+  await page.evaluate(() => { DB.loads["Split squat bulgare"] = [{ d: "2026-10-22", w: 60, rs: [8, 8, 8, 8] }]; });
   await page.evaluate(() => openList(SESSIONS.find(s => s.id === "lundi")));
   check("fleche de progression dans la liste", (await page.innerHTML("#l-exos")).includes('class="up">↑'));
-  const i2 = await page.evaluate(() => steps.findIndex(s => s.e.n === "Hip thrust lourd"));
+  const i2 = await page.evaluate(() => steps.findIndex(s => s.e.n === "Split squat bulgare"));
   await page.evaluate(i => startAt(i), i2);
   check("encadre visible et vert", (await page.getAttribute("#recobox", "class")).includes("up"));
-  check("texte de la reco", (await page.textContent("#recobox")).includes("62,5 kg"), await page.textContent("#recobox"));
+  check("texte de la reco", (await page.textContent("#recobox")).includes("64 kg"), await page.textContent("#recobox"));
   await page.screenshot({ path: path.join(OUT, "apercu-reco.png"), fullPage: true });
 
   console.log("\n[6] Repas dictes");

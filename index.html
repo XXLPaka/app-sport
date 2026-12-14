@@ -763,7 +763,7 @@ var SESSIONS = [
    {n:"Stretch psoas", d:"45s par côté, fente au sol", sets:1, work:45, perSide:true, m:mus(["hip_flexors"],[]), cue:"Rétroversion active : boucle de ceinture vers le menton"},
    {n:"Sleeper stretch", d:"2x30s, bras de frappe", sets:2, work:30, m:mus(["delts_rear"],[]), cue:"Tension oui, douleur jamais. C'est ce qui garde ton épaule libre au service"}
   ]}]},
- {id:"lundi", name:"Lundi — Force bas du corps + tronc", tag:"gym", dur:"≈40 min", desc:"Squat lourd puis saut, fessiers, tronc",
+ {id:"lundi", name:"Lundi — Force bas du corps + tronc", tag:"gym", dur:"≈32 min", desc:"Squat lourd puis saut, split squat, tronc",
   blocks:[
    {label:"Échauffement — 3 min", trans:0, rest:0, exos:[
     {n:"Échauffement", d:"Vélo 2 min + squeeze 3 angles (note le score /10) + glute bridge x10 + 10 rotations thoraciques", sets:1, m:mus([],["quads","glutes","adductors"]), cue:"Court mais réel : température, fessiers, thoracique"}]},
@@ -771,15 +771,13 @@ var SESSIONS = [
     {n:"Squat barre", d:"4x5 lourd · descente contrôlée", sets:4, prog:"load", lo:5, hi:5, inc:2.5, load:"monte de 2,5 kg quand les 4x5 passent", m:mus(["quads","glutes"],["abs","adductors"]), cue:"Le lourd en premier : c'est lui qui prépare le saut. Dos neutre, genoux dans l'axe, remontée franche"},
     {n:"Box jump", d:"4x3 · explosif, juste après le squat", sets:4, prog:"qual", tip:"Monte la hauteur de la box quand les 4x3 sont souples et sans à-coup. Jamais de série longue.", m:mus(["quads","glutes"],["calves"]), cue:"30 à 60 s après ta série de squat, pas plus. Cherche la hauteur, atterris souple, genoux dans l'axe. Tu redescends en marchant"}]},
    {label:"Bloc B — fessiers, mollets, anti-rotation · repos 1:15", trans:0, rest:75, exos:[
-    {n:"Hip thrust lourd", d:"4x6-8 lourd", sets:4, prog:"range", lo:6, hi:8, inc:2.5, m:mus(["glutes"],["hamstrings"]), cue:"Menton rentré, fin de mouvement par rétroversion, pas par cambrure"},
-    {n:"Copenhagen raises", d:"3x8 par côté, lent", sets:3, prog:"bw", lo:8, hi:8, m:mus(["adductors"],["obliques"]), cue:"Descente 3s contrôlée"},
-    {n:"Mollets", d:"3x12-15, assis ou debout", sets:3, prog:"range", lo:12, hi:15, inc:5, m:mus(["calves"],[]), cue:"La machine assise est un très bon choix : genou fléchi, c'est le soléaire, celui qui crampe en fin de match. Mais charge pour que 15 reps soient durs, pas 50 reps faciles"},
-    {n:"Portage valise", d:"3x40 s par côté, lourd", sets:3, work:40, perSide:true, prog:"qual", tip:"Monte la charge quand tu tiens les 40 s par côté sans que le buste penche et sans te dandiner. Si tu pourrais discuter en marchant, c'est trop léger.", m:mus(["obliques"],["abs","forearms","traps"]), cue:"Un seul haltère, le plus lourd que tu tiennes. Épaules au même niveau, tu marches droit et tu refuses de pencher. L'anti-rotation, c'est résister, pas produire"}]},
-   {label:"Bloc C — tronc · repos 0:45", trans:0, rest:45, exos:[
-    {n:"Ab wheel à genoux", d:"3x8-10, amplitude progressive", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs"],["obliques","lats"]), cue:"Bassin rétroversé, jamais d'arche lombaire"},
+    {n:"Split squat bulgare", d:"3x8 par côté · pied arrière surélevé", sets:3, prog:"range", lo:8, hi:8, inc:4, load:"haltères ou barre, sangles autorisées si l'avant-bras tire", m:mus(["quads","glutes"],["adductors","abs"]), tip:"Première séance au poids du corps seul, pour voir ce que dit l'adducteur. Ensuite +4 kg quand les 3x8 passent proprement DES DEUX CÔTÉS.", cue:"Le genou avant suit la pointe du pied et ne part jamais vers l'intérieur : c'est précisément ce qui tire sur l'adducteur. Buste droit, tu descends jusqu'à la cuisse parallèle"},
+    {n:"Copenhagen raises", d:"3x8 par côté, lent", sets:3, prog:"bw", lo:8, hi:8, m:mus(["adductors"],["obliques"]), cue:"Descente 3s contrôlée"}]},
+   {label:"Bloc C — anti-rotation et dos · repos 0:45", trans:0, rest:45, exos:[
+    {n:"Portage valise", d:"2x40 s par côté, lourd", sets:2, work:40, perSide:true, prog:"qual", tip:"Monte la charge quand tu tiens les 40 s par côté sans que le buste penche et sans te dandiner. Si tu pourrais discuter en marchant, c'est trop léger.", m:mus(["obliques"],["abs","forearms","traps"]), cue:"Un seul haltère, le plus lourd que tu tiennes. Épaules au même niveau, tu marches droit et tu refuses de pencher. L'anti-rotation, c'est résister, pas produire"},
     {n:"Extension lombaire au banc", d:"2x15 lentes, amplitude neutre", sets:2, prog:"kine", m:mus(["lower_back"],["glutes","hamstrings"]), cue:"C'est ce qui tient ton dos en fin de match. Jamais d'hyperextension"}]}
   ]},
- {id:"mercredi", name:"Mercredi — Dos + épaules", tag:"gym", dur:"≈40 min", desc:"Tractions lestées, rowing lourd, coiffe",
+ {id:"mercredi", name:"Mercredi — Dos + épaules", tag:"gym", dur:"≈38 min", desc:"Tractions lestées, rowing lourd, coiffe, mollets",
   blocks:[
    {label:"Échauffement — 3 min", trans:0, rest:0, exos:[
     {n:"Échauffement", d:"Scap pull-up 2x8 + band pull-apart 2x15", sets:1, m:mus([],["traps","delts_rear"]), cue:"Omoplates actives avant de charger"}]},
@@ -791,9 +789,10 @@ var SESSIONS = [
     {n:"Rowing appuyé", d:"4x6-8 lourd", sets:4, prog:"range", lo:6, hi:8, inc:2.5, m:mus(["lats","traps"],["biceps"]), cue:"Lombaires au repos, tire avec le coude"},
     {n:"Écarté poulie", d:"3x12-15, amplitude réduite", sets:3, prog:"range", lo:12, hi:15, inc:2.5, m:mus(["chest"],["delts"]), cue:"Tant que l épaule parle : tu n ouvres pas en grand. Arrête-toi avant l étirement, c est cette position-là qui comprime le tendon"}]},
    {label:"Bloc C — suspension · repos 0:45", trans:0, rest:45, exos:[
-    {n:"Hanging knee raises", d:"3x8-10, montée contrôlée", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs","hip_flexors"],["forearms"]), cue:"Zéro balancier — rétroverse le bassin en montant"}]}
+    {n:"Hanging knee raises", d:"3x8-10, montée contrôlée", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs","hip_flexors"],["forearms"]), cue:"Zéro balancier — rétroverse le bassin en montant"},
+    {n:"Mollets", d:"3x12-15, assis ou debout", sets:3, prog:"range", lo:12, hi:15, inc:5, m:mus(["calves"],[]), cue:"Descendu du lundi, qui était trop long. Rien à voir avec le dos, mais ça ne gêne personne ici. La machine assise reste le bon choix : genou fléchi, c'est le soléaire, celui qui crampe en fin de match"}]}
   ]},
- {id:"vendredi", name:"Vendredi — Rotation explosive + hinge", tag:"gym", dur:"≈43 min", desc:"Med ball, chop, RDL lourd, DC",
+ {id:"vendredi", name:"Vendredi — Rotation explosive + hinge", tag:"gym", dur:"≈40 min", desc:"Med ball, chop, RDL lourd, DC",
   blocks:[
    {label:"Échauffement — 3 min", trans:0, rest:0, exos:[
     {n:"Échauffement", d:"Cat-camel x8 + open book x6 par côté + 10 rotations hanches + 5 lancers légers", sets:1, m:mus([],["lower_back","obliques"]), cue:"Thoracique et hanches ouvertes AVANT de lancer"}]},
@@ -840,6 +839,7 @@ var FIGMAP = {
   "Échauffement":"warmup", "Squat gobelet tempo":"squat", "Pronation lourde (kiné)":"pronation",
   "Extension poignet (kiné)":"pronation",
   "Hip thrust lourd":"hipthrust", "Psoas march élastique":"psoasmarch", "Copenhagen raises":"copenhagen",
+  "Split squat bulgare":"squat",
   "Ab wheel à genoux":"abwheel", "Mollet assis":"calf", "Suitcase carry":"carry",
   "Extension lombaire au banc":"backext", "Tractions lestées":"pullup", "Rotation sleeper (kiné)":"sleeper",
   "Élévation derrière la tête (kiné)":"eleback", "Rowing appuyé":"rowsupport", "Écarté poulie":"fly",
@@ -857,6 +857,7 @@ var QMAP = {
   "Squat gobelet tempo":"goblet squat", "Pronation lourde (kiné)":"forearm pronation hammer exercise",
   "Extension poignet (kiné)":"eccentric wrist extension dumbbell tennis elbow",
   "Hip thrust lourd":"barbell hip thrust", "Psoas march élastique":"banded psoas march", "Mollets":"standing calf raise technique",
+  "Split squat bulgare":"bulgarian split squat technique knee tracking",
   "Portage valise":"suitcase carry technique core",
   "Copenhagen raises":"copenhagen plank", "Ab wheel à genoux":"ab wheel rollout",
   "Mollet assis":"seated calf raise", "Suitcase carry":"suitcase carry",
