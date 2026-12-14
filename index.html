@@ -183,6 +183,7 @@ h1{font-family:'Anton',sans-serif; font-weight:400; font-size:28px; text-transfo
     <div class="ckrow"><label for="ck-lb">Lombaire</label><input type="number" min="0" max="10" step="1" inputmode="numeric" id="ck-lb" placeholder="/10"></div>
     <div class="ckrow"><label for="ck-qd">Quadriceps</label><input type="number" min="0" max="10" step="1" inputmode="numeric" id="ck-qd" placeholder="/10"></div>
     <div class="ckrow"><label for="ck-wr">Poignet</label><input type="number" min="0" max="10" step="1" inputmode="numeric" id="ck-wr" placeholder="/10"></div>
+    <div class="ckrow"><label for="ck-ep">Épaule (test du poing)</label><input type="number" min="0" max="10" step="1" inputmode="numeric" id="ck-ep" placeholder="/10"></div>
     <textarea id="ck-note" placeholder="Remarque de la semaine (facultatif)"></textarea>
     <button id="dl-btn">Je décharge cette semaine</button>
     <div class="ckhist" id="ck-hist"></div>
@@ -1159,7 +1160,7 @@ function renderReco(e){
 
 /* ─────────── Point de la semaine ───────────
    Une ligne par semaine, rangée au lundi : rempli mardi, ça compte pour la même semaine. */
-var CK = [["wt", "ck-wt"], ["ad", "ck-ad"], ["lb", "ck-lb"], ["qd", "ck-qd"], ["wr", "ck-wr"], ["note", "ck-note"]];
+var CK = [["wt", "ck-wt"], ["ad", "ck-ad"], ["lb", "ck-lb"], ["qd", "ck-qd"], ["wr", "ck-wr"], ["ep", "ck-ep"], ["note", "ck-note"]];
 function weekKey(dt){
   var d = dt ? new Date(dt) : new Date();
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));   // lundi de la semaine
@@ -1181,7 +1182,7 @@ function ckFilled(c){ return !!(c && (typeof c.wt === "number" || typeof c.ad ==
 function ckLine(k){
   var c = DB.check[k], b = [];
   if (typeof c.wt === "number") b.push(fmtW(c.wt) + " kg");
-  [["ad", "add"], ["lb", "lomb"], ["qd", "quad"], ["wr", "poignet"]].forEach(function(f){
+  [["ad", "add"], ["lb", "lomb"], ["qd", "quad"], ["wr", "poignet"], ["ep", "épaule"]].forEach(function(f){
     if (typeof c[f[0]] === "number") b.push(f[1] + " " + c[f[0]]);
   });
   return fmtD(k) + " : " + (b.length ? b.join(" · ") : "vide") + (c.dl === 1 ? " · DÉCHARGE" : "") + (c.note ? " — " + c.note : "");
@@ -1402,6 +1403,7 @@ async function pushLocal(){
       lumbar: typeof c.lb === "number" ? c.lb : null,
       quad: typeof c.qd === "number" ? c.qd : null,
       wrist: typeof c.wr === "number" ? c.wr : null,
+      shoulder: typeof c.ep === "number" ? c.ep : null,
       note: c.note || null, deload: typeof c.dl === "number" ? c.dl : null,
       client_at: new Date(c.u || (k + "T12:00:00")).toISOString()});
   });
@@ -1452,7 +1454,7 @@ async function pullRemote(){
     if (cur && (cur.u || 0) >= srv) return;
     DB.sess[k] = {note: r.note || "", u: srv};
   });
-  var ck = await sb.from("checkin").select("day,weight,adductor,lumbar,quad,wrist,note,deload,updated_at").gt("updated_at", since).limit(200);
+  var ck = await sb.from("checkin").select("day,weight,adductor,lumbar,quad,wrist,shoulder,note,deload,updated_at").gt("updated_at", since).limit(200);
   if (ck.error) throw ck.error;
   (ck.data || []).forEach(function(r){
     if (r.updated_at > maxT) maxT = r.updated_at;
@@ -1465,6 +1467,7 @@ async function pullRemote(){
     if (r.lumbar !== null) o.lb = r.lumbar;
     if (r.quad !== null) o.qd = r.quad;
     if (r.wrist !== null) o.wr = r.wrist;
+    if (r.shoulder !== null) o.ep = r.shoulder;
     if (r.note) o.note = r.note;
     if (r.deload !== null && r.deload !== undefined) o.dl = r.deload;
     DB.check[r.day] = o;
