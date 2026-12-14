@@ -758,11 +758,12 @@ var M = {p:"", s:""};
 function mus(p, s){ return {p: p || [], s: s || []}; }
 
 var SESSIONS = [
- {id:"soir", name:"Soir — 5 min mobilité", tag:"pre", dur:"5 min", desc:"Quand tu peux, pas tous les jours",
+ {id:"soir", name:"Soir — mobilité et épaule", tag:"pre", dur:"9 min", desc:"Quand tu peux, pas tous les jours",
   blocks:[{label:"Enchaînement", trans:0, rest:10, exos:[
    {n:"Open book", d:"6 par côté, bassin et genoux fixes", sets:1, m:mus(["obliques"],["lower_back"]), cue:"La rotation vient du thoracique — c'est elle qui manque à ton revers"},
    {n:"Stretch psoas", d:"45s par côté, fente au sol", sets:1, work:45, perSide:true, m:mus(["hip_flexors"],[]), cue:"Rétroversion active : boucle de ceinture vers le menton"},
-   {n:"Sleeper stretch", d:"2x30s, bras de frappe", sets:2, work:30, m:mus(["delts_rear"],[]), cue:"Tension oui, douleur jamais. C'est ce qui garde ton épaule libre au service"}
+   {n:"Sleeper stretch", d:"2x30s, bras de frappe", sets:2, work:30, m:mus(["delts_rear"],[]), cue:"Tension oui, douleur jamais. C'est ce qui garde ton épaule libre au service"},
+   {n:"Isométrique deltoïde", d:"5x45 s, bras droit le long du corps", sets:5, work:45, m:mus(["delts"],[]), tip:"C'est la position exacte de ton test du poing, mais chargée sous le seuil de douleur. C'est comme ça qu'un muscle douloureux se calme : en travaillant, pas en se reposant.", cue:"Debout contre un mur, bras le long du corps, coude tendu, tu pousses le dos de la main CONTRE le mur vers l'extérieur à 70 pour cent. Tu tiens 45 s sans douleur. Deux fois par jour si tu peux"}
   ]}]},
  {id:"avanttennis", name:"Avant le tennis — 7 min", tag:"pre", dur:"7 min", desc:"Adducteur, mollets, épaule, avant de jouer",
   blocks:[{label:"Enchaînement, dans cet ordre", trans:0, rest:10, exos:[
@@ -794,10 +795,11 @@ var SESSIONS = [
    {label:"Bloc A — tractions · repos 2:00 · exos kiné glissés dedans", trans:0, rest:120, exos:[
     {n:"Tractions lestées", d:"5x3-5", sets:5, prog:"range", lo:3, hi:5, inc:1.25, load:"monte de 1,25 kg quand les 5 séries passent à 5", m:mus(["lats"],["biceps","forearms"]), cue:"Prise pronation, poitrine vers la barre"},
     {n:"Rotation sleeper (kiné)", d:"2x12-15 léger", sets:2, prog:"kine", m:mus(["delts_rear"],[]), cue:"Filler pendant le repos des tractions"},
-    {n:"Face pull", d:"3x12-15 · coudes hauts", sets:3, prog:"range", lo:12, hi:15, inc:2.5, m:mus(["delts_rear","traps"],[]), cue:"Remonté ici parce que c est le soin de ton épaule, pas un accessoire de fin de séance. Coudes hauts, pouces vers l arrière, charge légère et zéro douleur"}]},
+    {n:"Face pull", d:"3x12-15 · coudes hauts", sets:3, prog:"range", lo:12, hi:15, inc:2.5, m:mus(["delts_rear","traps"],[]), cue:"Remonté ici parce que c est le soin de ton épaule, pas un accessoire de fin de séance. Coudes hauts, pouces vers l arrière, charge légère et zéro douleur"},
+    {n:"Élévations latérales", d:"3x15 très léger · 4 à 5 kg", sets:3, prog:"kine", tip:"Elles reviennent, mais en rééducation, pas en musculation. Tes tests du 14/12 désignent le deltoïde lui-même : un muscle ne se soigne pas en l'évitant, il se recharge par le bas. Trois à quatre semaines en léger, ensuite on remonte la charge.", m:mus(["delts"],["traps"]), cue:"PLAFOND 2/10 pendant la série, et rien le lendemain matin. Tu montes à peine à l'horizontale, pouce vers le haut. Si ça dépasse 2/10 tu baisses la charge, tu n'arrêtes pas l'exercice"}]},
    {label:"Bloc B — dos lourd · repos 1:15", trans:0, rest:75, exos:[
     {n:"Rowing appuyé", d:"4x6-8 lourd", sets:4, prog:"range", lo:6, hi:8, inc:2.5, m:mus(["lats","traps"],["biceps"]), cue:"Lombaires au repos, tire avec le coude"},
-    {n:"Écarté poulie", d:"3x12-15, amplitude réduite", sets:3, prog:"range", lo:12, hi:15, inc:2.5, m:mus(["chest"],["delts"]), cue:"Tant que l épaule parle : tu n ouvres pas en grand. Arrête-toi avant l étirement, c est cette position-là qui comprime le tendon"}]},
+    {n:"Écarté poulie", d:"3x12-15, amplitude réduite", sets:3, prog:"range", lo:12, hi:15, inc:2.5, m:mus(["chest"],["delts"]), cue:"Tant que l épaule parle : tu n ouvres pas en grand. Arrête-toi avant l étirement. Ton constat du 9/12 reste vrai, c est la position bras ouverts ET chargés qui reveille la zone"}]},
    {label:"Bloc C — suspension · repos 0:45", trans:0, rest:45, exos:[
     {n:"Hanging knee raises", d:"3x8-10, montée contrôlée", sets:3, prog:"bw", lo:8, hi:10, m:mus(["abs","hip_flexors"],["forearms"]), cue:"Zéro balancier — rétroverse le bassin en montant"},
     {n:"Mollets", d:"3x12-15, assis ou debout", sets:3, prog:"range", lo:12, hi:15, inc:5, m:mus(["calves"],[]), cue:"Descendu du lundi, qui était trop long. Rien à voir avec le dos, mais ça ne gêne personne ici. La machine assise reste le bon choix : genou fléchi, c'est le soléaire, celui qui crampe en fin de match"}]}
@@ -860,6 +862,7 @@ var FIGMAP = {
   "Curl excentrique":"curl", "Triceps poulie":"triceps"
 };
 var QMAP = {
+  "Isométrique deltoïde":"isometric shoulder abduction against wall",
   "Balancements de jambe":"leg swings dynamic warm up",
   "Fente longue avec rotation":"world greatest stretch lunge rotation",
   "Rotations externes élastique":"band external rotation shoulder warm up",
