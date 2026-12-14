@@ -65,6 +65,7 @@ create trigger checkin_touch before insert or update on public.checkin
 -- Semaine de décharge : 1 = décharge, 0 = semaine normale.
 -- Posée automatiquement une semaine sur cinq, ou à la main depuis l'app.
 alter table public.checkin add column if not exists deload smallint;
+alter table public.checkin add column if not exists shoulder smallint;
 
 -- ── Repas dictés : une ligne par jour, trois champs libres ──────────────────
 create table if not exists public.meal (

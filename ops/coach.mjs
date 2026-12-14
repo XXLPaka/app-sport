@@ -50,14 +50,14 @@ async function report(days = 28) {
   const cut = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
   const rows = await rest(`workout_entry?day=gte.${cut}&select=exo,day,weight,reps,pain,comment&order=day.asc`);
   const notes = await rest(`session_note?day=gte.${cut}&select=day,session,note&order=day.asc`);
-  const cks = await rest(`checkin?day=gte.${cut}&select=day,weight,adductor,lumbar,quad,wrist,note,deload&order=day.asc`);
+  const cks = await rest(`checkin?day=gte.${cut}&select=day,weight,adductor,lumbar,quad,wrist,shoulder,note,deload&order=day.asc`);
   const meals = await rest(`meal?day=gte.${cut}&select=day,lunch,dinner,extras&order=day.asc`);
   if (cks.length) {
     console.log("POIDS ET DOULEURS (point du lundi)");
     for (const c of cks) {
       const b = [];
       if (c.weight !== null) b.push(fmtW(c.weight) + " kg");
-      for (const [k, lbl] of [["adductor", "add"], ["lumbar", "lomb"], ["quad", "quad"], ["wrist", "poignet"]])
+      for (const [k, lbl] of [["adductor", "add"], ["lumbar", "lomb"], ["quad", "quad"], ["wrist", "poignet"], ["shoulder", "épaule"]])
         if (c[k] !== null) b.push(`${lbl} ${c[k]}`);
       console.log(`- ${fmtD(c.day)} : ${b.join(" · ") || "vide"}${c.deload === 1 ? " · DÉCHARGE" : ""}${c.note ? " — " + c.note : ""}`);
     }

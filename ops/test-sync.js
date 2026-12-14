@@ -126,15 +126,16 @@ const srv = http.createServer((req, res) => {
     body: JSON.stringify([{ user_id: UID, exo: info.exo, note: "CONSIGNE DE TEST e2e." }]),
   });
   await page.evaluate(() => show("home"));
-  for (const [id, val] of [["ck-wt", "77.5"], ["ck-ad", "1"], ["ck-lb", "2"], ["ck-qd", "0"], ["ck-wr", "0"]]) {
+  for (const [id, val] of [["ck-wt", "77.5"], ["ck-ad", "1"], ["ck-lb", "2"], ["ck-qd", "0"], ["ck-wr", "0"], ["ck-ep", "3"]]) {
     await page.fill("#" + id, val); await page.dispatchEvent("#" + id, "input");
   }
   await page.click("#cl-sync");
   const ck = await until(async () => {
-    const r = await rest(mine("checkin?select=day,weight,lumbar"));
+    const r = await rest(mine("checkin?select=day,weight,lumbar,shoulder"));
     return r.length === 1 ? r : null;
   });
   check("point de la semaine arrive", !!(ck && ck[0].weight == 77.5 && ck[0].lumbar === 2), ck && ck[0]);
+  check("note d epaule synchronisee", !!(ck && ck[0].shoulder === 3), ck && ck[0].shoulder);
 
   await page.fill("#ml-m", "Test e2e midi : 150 g de riz"); await page.dispatchEvent("#ml-m", "input");
   await page.click("#dl-btn");
