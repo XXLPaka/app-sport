@@ -6,6 +6,13 @@ const ROOT = path.resolve(__dirname, ".."), OUT = path.join(ROOT, "ops");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "application/javascript", ".json": "application/json", ".png": "image/png" };
 let fails = 0;
 const check = (l, c, x) => { console.log((c ? "  OK   " : "  FAIL ") + l + (x !== undefined ? "  → " + JSON.stringify(x) : "")); if (!c) fails++; };
+// Dates relatives a aujourd hui : le conseil de charge tient compte du temps ecoule,
+// des dates figees feraient passer les fixtures pour une reprise apres coupure.
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+// jour d une semaine passee : w semaines en arriere, off jours apres son lundi
+const weekAgo = (w, off) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7 * w + (off || 0)); return ymd(d); };
+const DAYS = [ago(24), ago(17), ago(10), ago(3)];
 
 const srv = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]); if (p === "/") p = "/index.html";
@@ -35,15 +42,15 @@ const srv = http.createServer((req, res) => {
 
   console.log("\n[2] Conseil de charge");
   await page.evaluate(() => { window.advise_ = advise; });
-  const advise = (exo, rows) => page.evaluate(([n, rows]) => {
-    const days = ["2026-10-01", "2026-10-08", "2026-10-15", "2026-10-22"];
+  const advise = (exo, rows, days) => page.evaluate(([n, rows, days]) => {
+    DB.check = {};
     DB.loads[n] = rows.map((r, i) => Object.assign({ d: days[days.length - rows.length + i] }, r));
     let e = null;
     SESSIONS.forEach(s => s.blocks.forEach(b => b.exos.forEach(x => { if (x.n === n) e = x; })));
     if (!e) return { t: "EXO INTROUVABLE: " + n, k: "?" };
     const a = advise_(e);
     return { t: a && a.t, k: a && a.k, s: a && a.s };
-  }, [exo, rows]);
+  }, [exo, rows, days || DAYS]);
 
   let r;
   r = await advise("Squat barre", [{ w: 40, rs: [5, 5, 5, 5], p: 0 }]);
@@ -74,6 +81,21 @@ const srv = http.createServer((req, res) => {
   check("3 seances bloquees -> -10 %", r.k === "down" && /21,5 kg/.test(r.t), r.t);
   r = await advise("Rowing appuyé", [{ w: 24 }]);
   check("reps non notees -> l app le reclame", r.k === "info" && /Note tes reps/.test(r.t), r.t);
+  r = await advise("Squat barre", [{ w: 70, rs: [5, 5, 5, 5] }], [ago(30)]);
+  check("reprise apres coupure -> on refait la meme charge", r.k === "hold" && /Reprends à 70 kg/.test(r.t), r.t);
+
+  const dlref = await page.evaluate(([dNorm, dDl]) => {
+    let e = null;
+    SESSIONS.forEach(s => s.blocks.forEach(b => b.exos.forEach(x => { if (x.n === "Squat barre") e = x; })));
+    DB.loads["Squat barre"] = [{ d: dNorm, w: 75, rs: [5, 5, 5, 5] }, { d: dDl, w: 55, rs: [5, 5] }];
+    const p = dDl.split("-");
+    DB.check = {}; DB.check[weekKey(new Date(+p[0], +p[1] - 1, +p[2]))] = { dl: 1 };
+    const a = advise(e);
+    DB.check = {};
+    return { t: a.t, k: a.k };
+  }, [weekAgo(2, 2), weekAgo(1, 1)]);
+  // 75 kg est la derniere charge normale : l app doit s y referer, jamais aux 55 kg de la decharge
+  check("la semaine de decharge ne sert pas de reference", /75 kg|77,5 kg/.test(dlref.t) && !/55/.test(dlref.t), dlref.t);
 
   console.log("\n[3] Migration des exos renommes (Bloc 2 -> Bloc 3)");
   await page.evaluate(() => localStorage.setItem("bloc2-loads", JSON.stringify({
@@ -116,7 +138,7 @@ const srv = http.createServer((req, res) => {
     !!(back && back[0].w === 45 && JSON.stringify(back[0].rs) === "[5]" && back[0].p === 1 && back[0].c === "Test local"), back && back[0]);
 
   console.log("\n[5] Affichage de la reco dans la seance");
-  await page.evaluate(() => { DB.loads["Split squat bulgare"] = [{ d: "2026-10-22", w: 60, rs: [8, 8, 8, 8] }]; });
+  await page.evaluate(d => { DB.check = {}; DB.loads["Split squat bulgare"] = [{ d: d, w: 60, rs: [8, 8, 8, 8] }]; }, ago(3));
   await page.evaluate(() => openList(SESSIONS.find(s => s.id === "lundi")));
   check("fleche de progression dans la liste", (await page.innerHTML("#l-exos")).includes('class="up">↑'));
   const i2 = await page.evaluate(() => steps.findIndex(s => s.e.n === "Split squat bulgare"));
@@ -139,10 +161,10 @@ const srv = http.createServer((req, res) => {
   check("repas repris dans le point coach", /> Midi : 150 g de pates/.test(ml.rep));
 
   console.log("\n[7] Semaine de decharge");
-  const dl = await page.evaluate(() => {
+  const dl = await page.evaluate(d => {
     const find = n => { let r = null; SESSIONS.forEach(s => s.blocks.forEach(b => b.exos.forEach(x => { if (x.n === n) r = x; }))); return r; };
     const e = find("Squat barre");
-    DB.check = {}; DB.loads["Squat barre"] = [{ d: "2026-10-22", w: 70, rs: [5, 5, 5, 5] }];
+    DB.check = {}; DB.loads["Squat barre"] = [{ d: d, w: 70, rs: [5, 5, 5, 5] }];
     const avant = advise(e);
     toggleDeload();
     const pendant = advise(e), barre = !document.getElementById("dl-bar").classList.contains("hidden");
@@ -150,7 +172,7 @@ const srv = http.createServer((req, res) => {
     toggleDeload();
     return { avant: avant.t, k1: avant.k, pendant: pendant.t, sub: pendant.s, k2: pendant.k, barre, btn,
              apres: advise(e).t, marque: DB.check[weekKey()].dl };
-  });
+  }, weekAgo(1, 2));
   check("hors decharge, l app propose de monter", dl.k1 === "up" && /72,5 kg/.test(dl.avant), dl.avant);
   check("en decharge, charge a 70 %", dl.k2 === "hold" && /49 kg/.test(dl.pendant), dl.pendant);
   check("en decharge, moitie des series", /2 series au lieu de 4/.test(dl.sub.normalize("NFD").replace(/[̀-ͯ]/g, "")), dl.sub);
