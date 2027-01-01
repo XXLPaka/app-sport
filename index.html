@@ -1101,10 +1101,26 @@ function renderStoreState(){
    Applique les règles du programme : cible bouclée + douleur ≤3 → on monte ;
    fourchette → les reps montent d'abord ; 3 séances bloquées → −10 % ;
    douleur 4-5 → −20 % et pas de progression ; exos kiné → jamais de course à la charge. */
+function dayDate(d){ var p = (d || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
+function daysSince(d){
+  var a = dayDate(d); if (!a) return 0;
+  var b = new Date(); b.setHours(0, 0, 0, 0);
+  return Math.round((b - a) / 864e5);
+}
+function wasDeload(d){                         // la séance tombait-elle dans une semaine de décharge ?
+  var a = dayDate(d); if (!a) return false;
+  var c = DB.check[weekKey(a)];
+  return !!(c && c.dl === 1);
+}
 function hist(name, n){
-  var a = DB.loads[name] || [], t = todayStr(), out = [];
-  for (var i = a.length - 1; i >= 0 && out.length < (n || 4); i--) if (a[i].d !== t) out.push(a[i]);
-  return out;                                  // du plus récent au plus ancien
+  var a = DB.loads[name] || [], t = todayStr(), lim = n || 4, out = [], all = [];
+  for (var i = a.length - 1; i >= 0; i--){      // du plus récent au plus ancien
+    if (a[i].d === t) continue;
+    if (all.length < lim) all.push(a[i]);
+    if (!wasDeload(a[i].d)) out.push(a[i]);
+    if (out.length >= lim) break;
+  }
+  return out.length ? out : all;               // les semaines de décharge ne servent pas de référence
 }
 function setsOK(x, e){
   var rs = x.rs || [], n = e.sets || 1;
@@ -1134,6 +1150,10 @@ function advise(e){
   }
   if (e.prog === "qual")
     return {k: "hold", t: "Progresse en qualité", s: (e.tip || "") + " " + prev};
+  var gap = daysSince(last.d);
+  if (gap >= 14)
+    return {k: "hold", t: w !== null ? "Reprends à " + fmtW(w) + " kg" : "Reprends le même objectif",
+            s: "Tu n'as pas fait cet exercice depuis " + gap + " jours. On refait la charge de la dernière fois une séance, et si elle passe proprement tu montes la suivante. " + prev};
   if (!last.rs || !last.rs.length)
     return {k: "info", t: "Note tes reps", s: "Sans les reps série par série, je ne peux pas te dire quand monter. " + prev};
   var ok = setsOK(last, e);
